@@ -2,11 +2,10 @@
 
 Take a small office noticeboard. It has a home page, a notice page, and a few links. The user opens a notice, but an error stops Angular from displaying it.
 
-We can log the error to understand what happened. But the user still needs something on screen.
+We can log the error to understand what happened, but the user still needs something on screen.
+I'd probably show a short message and a link back home. Also, the header and navigation should keep working too.
 
-I'd like to show a short message and a link back home. The header and navigation should keep working too.
-
-Angular 22.3 adds Router Error Boundaries in Developer Preview. When a routed view fails, the router outlet can show another component in its place. That's our fallback. [Angular API: withErrorBoundaries](https://next.angular.dev/api/router/withErrorBoundaries)
+For that reason, Angular 22.3 adds Router Error Boundaries in Developer Preview. When a routed view fails, the router outlet can show another component instead, as fallback. [Angular API: withErrorBoundaries](https://next.angular.dev/api/router/withErrorBoundaries)
 
 We'll use this noticeboard for the code examples. You can find the full code in [angular-route-error-boundaries on GitHub](https://github.com/xItsSky/angular-route-error-boundaries).
 
@@ -33,9 +32,7 @@ export class Notice {
 }
 ```
 
-I throw the error on purpose here to keep the example simple. In an app, this could happen while preparing data for the template.
-
-Without a boundary, we haven't told Angular what to show instead. Logging the error won't add an error message to the page. That doesn't mean every rendering error leaves the whole app blank, either.
+Without a boundary, we haven't told to Angular what to show instead.
 
 ## Start with a template boundary
 
@@ -82,7 +79,7 @@ Then we add `errorComponent` to the notice route:
 }
 ```
 
-Both parts are needed. Adding `errorComponent` alone won't enable the feature. [Angular Route API](https://angular.dev/api/router/Route)
+Please note that both parts are needed. Adding `errorComponent` alone won't enable the feature. [Angular Route API](https://angular.dev/api/router/Route)
 
 We can lazy-load `Notice` with `loadComponent`. The fallback needs to be loaded with the route configuration, so I'd keep it small. [Router error boundary guide](https://next.angular.dev/guide/routing/error-boundaries)
 
@@ -168,14 +165,10 @@ This code only logs the error. If we want to send the user to another page, the 
 
 ## What remains usable
 
-For our noticeboard, a broken notice is no reason to remove the navigation. The user still needs it. That's where I'd start when choosing a boundary: look at what can stay useful after the error.
+For our noticeboard, a broken notice isn't a reason to remove navigation. The user still needs it. That's where I'd start when choosing a boundary: look at what can stay useful after the error.
 
-If the notice shares a page with the office opening hours, a template boundary lets us keep those hours on screen. If the notice is the whole routed view, a route fallback gives that page something to show instead.
+If the notice shares a page with the office opening hours, a template boundary lets us keep those hours on screen. If the notice is the whole routed view, a route fallback gives to that page something to show instead.
 
 An empty noticeboard is different. Nothing has failed, so it only needs an empty state. A validation error also belongs in the normal page flow, where the user can correct it.
 
 The fallback itself can stay small. Here, it explains the problem and links back home. A retry button would only repeat the same error, since our computed signal always throws.
-
-Both APIs are still in Developer Preview. I'd pin the Angular version and test these cases before relying on them, since the usual compatibility guarantees don't apply yet. [Angular release policy](https://next.angular.dev/reference/releases)
-
-The [full code is on GitHub](https://github.com/xItsSky/angular-route-error-boundaries). The notice is still broken, but the user has somewhere to go while we fix it.
