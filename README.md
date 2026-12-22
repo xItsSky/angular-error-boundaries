@@ -127,8 +127,6 @@ The console reporter is a local example. A production adapter should redact sens
 
 ## References
 
-- [Article](article.md)
-- [Repository on GitHub](https://github.com/xItsSky/angular-route-error-boundaries)
 - [Template error boundaries](https://angular.dev/guide/templates/error-boundaries)
 - [Router error boundaries](https://next.angular.dev/guide/routing/error-boundaries)
 - [Navigation error handler](https://angular.dev/api/router/withNavigationErrorHandler)
