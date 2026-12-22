@@ -7,7 +7,7 @@ I'd probably show a short message and a link back home. Also, the header and nav
 
 For that reason, Angular 22.3 adds Router Error Boundaries in Developer Preview. When a routed view fails, the router outlet can show another component instead, as fallback. [Angular API: withErrorBoundaries](https://next.angular.dev/api/router/withErrorBoundaries)
 
-We'll use this noticeboard for the code examples. You can find the full code in [angular-route-error-boundaries on GitHub](https://github.com/xItsSky/angular-route-error-boundaries).
+We'll use this noticeboard for the code examples. You can find the full code in [angular-error-boundaries on GitHub](https://github.com/xItsSky/angular-error-boundaries).
 
 ## When a page fails to render
 
