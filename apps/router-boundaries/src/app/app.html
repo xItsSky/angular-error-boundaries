@@ -1,0 +1,28 @@
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header>
+  <div>
+    <a class="brand" routerLink="/home">Office Board</a>
+    <div class="version">{{ example }} · Angular {{ angularVersion }}</div>
+  </div>
+  <button type="button" [attr.aria-pressed]="pinned()" (click)="pinned.set(!pinned())">
+    {{ pinned() ? 'Unpin workspace' : 'Pin workspace' }}
+  </button>
+</header>
+<div class="workspace">
+  <aside>
+    <nav aria-label="Main navigation">
+      <a routerLink="/home" routerLinkActive="active" ariaCurrentWhenActive="page">Home</a>
+      <a routerLink="/notice" routerLinkActive="active" ariaCurrentWhenActive="page">Notice</a>
+      <a routerLink="/preferences" routerLinkActive="active" ariaCurrentWhenActive="page">Preferences</a>
+      <a routerLink="/archive" routerLinkActive="active" ariaCurrentWhenActive="page">Archive</a>
+    </nav>
+  </aside>
+  <main id="main-content" #content tabindex="-1">
+    <router-outlet (activate)="content.focus()" />
+    <footer>
+      Code examples for
+      <a href="https://github.com/xItsSky/angular-route-error-boundaries">Angular Router Error Boundaries</a>.
+      All data is fictional.
+    </footer>
+  </main>
+</div>

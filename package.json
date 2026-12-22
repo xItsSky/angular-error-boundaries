@@ -1,0 +1,25 @@
+{
+  "name": "angular-route-error-boundaries",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Code examples accompanying an article about Angular Router Error Boundaries",
+  "engines": {
+    "node": "^22.22.3 || ^24.15.0 || ^26.0.0"
+  },
+  "scripts": {
+    "setup": "npm --prefix apps/without-boundaries install && npm --prefix apps/template-boundaries install && npm --prefix apps/router-boundaries install",
+    "start:before": "nx run without-boundaries:serve",
+    "start:template": "nx run template-boundaries:serve",
+    "start:router": "nx run router-boundaries:serve",
+    "start:control": "nx run router-boundaries:serve-control",
+    "build": "nx run-many -t build && nx run router-boundaries:build-control",
+    "test": "playwright test",
+    "test:unit": "nx run router-boundaries:test-unit",
+    "test:ui": "playwright test --ui",
+    "browsers": "playwright install chromium"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.1",
+    "nx": "24.1.1"
+  }
+}

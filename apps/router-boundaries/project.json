@@ -1,0 +1,56 @@
+{
+  "name": "router-boundaries",
+  "projectType": "application",
+  "sourceRoot": "apps/router-boundaries/src",
+  "tags": [
+    "scope:examples",
+    "type:feature"
+  ],
+  "targets": {
+    "serve": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "npm start",
+        "cwd": "apps/router-boundaries"
+      }
+    },
+    "build": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "npm run build",
+        "cwd": "apps/router-boundaries"
+      }
+    },
+    "serve-control": {
+      "executor": "nx:run-commands",
+      "continuous": true,
+      "cache": false,
+      "options": {
+        "command": "npm run start:control",
+        "cwd": "apps/router-boundaries"
+      }
+    },
+    "build-control": {
+      "executor": "nx:run-commands",
+      "cache": true,
+      "inputs": [
+        "production"
+      ],
+      "outputs": [
+        "{projectRoot}/dist-control"
+      ],
+      "options": {
+        "command": "npm run build:control",
+        "cwd": "apps/router-boundaries"
+      }
+    },
+    "test-unit": {
+      "executor": "nx:run-commands",
+      "cache": false,
+      "options": {
+        "command": "npm run test:unit",
+        "cwd": "apps/router-boundaries"
+      }
+    }
+  }
+}

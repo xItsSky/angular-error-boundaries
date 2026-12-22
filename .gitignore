@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.angular/
+.nx/
+.npm-cache/
+.idea/
+playwright-report/
+test-results/
+.DS_Store

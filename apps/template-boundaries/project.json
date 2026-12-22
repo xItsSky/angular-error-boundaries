@@ -1,0 +1,25 @@
+{
+  "name": "template-boundaries",
+  "projectType": "application",
+  "sourceRoot": "apps/template-boundaries/src",
+  "tags": [
+    "scope:examples",
+    "type:feature"
+  ],
+  "targets": {
+    "serve": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "npm start",
+        "cwd": "apps/template-boundaries"
+      }
+    },
+    "build": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "npm run build",
+        "cwd": "apps/template-boundaries"
+      }
+    }
+  }
+}

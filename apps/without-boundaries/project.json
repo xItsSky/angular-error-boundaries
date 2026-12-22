@@ -1,0 +1,25 @@
+{
+  "name": "without-boundaries",
+  "projectType": "application",
+  "sourceRoot": "apps/without-boundaries/src",
+  "tags": [
+    "scope:examples",
+    "type:feature"
+  ],
+  "targets": {
+    "serve": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "npm start",
+        "cwd": "apps/without-boundaries"
+      }
+    },
+    "build": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "npm run build",
+        "cwd": "apps/without-boundaries"
+      }
+    }
+  }
+}
